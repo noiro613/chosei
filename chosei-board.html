@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>調整ボード</title>
+<title>日時調整ツール</title>
 <style>
   :root{
     --bg:#eef1f6; --card:#fff; --line:#e6e9f0; --ink:#1a1d24; --sub:#6b7180;
@@ -93,7 +93,7 @@
 <body>
 <div class="inner">
   <header>
-    <div class="logo" id="logo">調整ボード</div>
+    <div class="logo" id="logo">日時調整ツール</div>
     <nav id="nav"></nav>
   </header>
   <div id="app"><div class="center">読み込み中…</div></div>
@@ -111,7 +111,6 @@ const firebaseConfig = {
   storageBucket: "chosei-board.firebasestorage.app",
   messagingSenderId: "174823428081",
   appId: "1:174823428081:web:5c2bd09251442d9bae7e50"
-
 };
 /* ================================================= */
 
@@ -154,8 +153,14 @@ let state = {
   event:null,        // {id,title,deadline,days:[{date,startMin,endMin}],pwHash}
   responses:{},      // name -> {marks,comment}
   isHost:false,      // 設定パスワード認証済みか
+  isOwner:false,     // 製作者（一覧閲覧）認証済みか
   unsub:null,
 };
+
+/* ====== ② 製作者用パスワード（イベント一覧を開くための合言葉） ======
+   ここを自分だけが知るパスワードに書き換えてください。 */
+const OWNER_PASSWORD = "tyouseisan";
+/* ================================================================ */
 
 /* URLからイベントID取得 */
 function getEventFromUrl(){
@@ -223,6 +228,8 @@ function goList(){
 
 /* ===== 一覧 ===== */
 async function loadList(){
+  // 未認証なら取得せず鍵画面を出す
+  if(!state.isOwner){ renderList(); return; }
   app.innerHTML=`<div class="card"><div class="center">読み込み中…</div></div>`;
   let docs=[];
   try{
@@ -232,6 +239,27 @@ async function loadList(){
   state._list=docs; renderList();
 }
 function renderList(){
+  // 製作者認証されていなければ、一覧の代わりにパスワード入力を表示
+  if(!state.isOwner){
+    app.innerHTML = `
+      <div class="card">
+        <h2>製作者ログイン</h2>
+        <p class="hint">イベント一覧は製作者のみが閲覧できます。パスワードを入力してください。<br>※ 参加者の方は、共有された個別URL（…?event=…）から直接アクセスしてください。</p>
+        <div class="row" style="margin-top:14px">
+          <input id="ownerpw" type="password" placeholder="製作者パスワード" style="max-width:280px">
+          <button class="btn" id="ownerlogin">ログイン</button>
+        </div>
+        <p id="ownererr" style="color:#c0392b;font-size:13px;margin-top:10px;display:none">パスワードが違います。</p>
+      </div>`;
+    const tryLogin=()=>{
+      const v=document.getElementById("ownerpw").value;
+      if(v===OWNER_PASSWORD){ state.isOwner=true; loadList(); }
+      else { document.getElementById("ownererr").style.display="block"; }
+    };
+    document.getElementById("ownerlogin").onclick=tryLogin;
+    document.getElementById("ownerpw").onkeydown=(e)=>{ if(e.key==="Enter") tryLogin(); };
+    return;
+  }
   const docs = state._list||[];
   app.innerHTML = `
     <div class="card">
