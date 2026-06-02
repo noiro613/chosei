@@ -35,11 +35,11 @@
   .btn.danger{background:#fff;border:1px solid #e7bcb6;color:var(--red);box-shadow:none;font-weight:700;font-size:14px;padding:12px 20px}
   .hint{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
   /* calendar */
-  .calhead{display:flex;align-items:center;justify-content:center;gap:18px;margin:22px 0 10px}
-  .calnav{background:#f0f3f8;border:1px solid #dce1ea;width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:18px}
-  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-  .calwd{text-align:center;font-size:12px;font-weight:700;padding:4px 0}
-  .calcell{aspect-ratio:1;background:#fafbfd;border:1px solid #e3e7ee;color:#3a4150;border-radius:10px;cursor:pointer;font-weight:600}
+  .calhead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 8px;max-width:340px}
+  .calnav{background:#f0f3f8;border:1px solid #dce1ea;width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:16px}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:340px}
+  .calwd{text-align:center;font-size:11px;font-weight:700;padding:2px 0}
+  .calcell{aspect-ratio:1;background:#fafbfd;border:1px solid #e3e7ee;color:#3a4150;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;padding:0}
   .calcell.sel{background:var(--blue);border-color:var(--blue);color:#fff}
   .dayrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eef1f6;flex-wrap:wrap}
   .dayrow .date{min-width:110px;font-weight:700}
@@ -159,7 +159,7 @@ let state = {
 
 /* ====== ② 製作者用パスワード（イベント一覧を開くための合言葉） ======
    ここを自分だけが知るパスワードに書き換えてください。 */
-const OWNER_PASSWORD = "tyouseisan";
+const OWNER_PASSWORD = "choseisan";
 /* ================================================================ */
 
 /* URLからイベントID取得 */
