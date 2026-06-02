@@ -53,9 +53,13 @@
   .daytitle{font-size:15px;font-weight:700;margin-bottom:10px}
   .daytitle span{color:var(--muted);font-weight:400}
   .slots{display:flex;flex-wrap:wrap;gap:6px;user-select:none;touch-action:none}
-  .slot{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1px solid #dce1ea;
-    color:var(--sub);border-radius:8px;padding:6px 8px;cursor:pointer;min-width:56px}
-  .slot .t{font-size:11px}
+  .hourwrap{display:flex;flex-wrap:wrap;gap:14px;user-select:none;touch-action:none}
+  .hourgroup{display:flex;flex-direction:column}
+  .hourlabel{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px;text-align:center}
+  .hourslots{display:flex;gap:4px}
+  .slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff;border:1px solid #dce1ea;
+    color:var(--sub);border-radius:8px;padding:6px 4px;cursor:pointer;min-width:42px}
+  .slot .t{font-size:10px}
   .slot .m{font-size:16px;line-height:1}
   /* result */
   .legend{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:14px 0 4px;font-size:13px;color:#3a4150}
@@ -132,6 +136,14 @@ function tToMin(t){const[a,b]=t.split(":").map(Number);return a*60+b;}
 function slotLabel(min){return min>=1440?"翌"+minToT(min-1440):minToT(min);}
 function optLabel(min){return min===1440?"24:00":(min>1440?"翌"+minToT(min-1440):minToT(min));}
 function buildSlots(s,e){const a=[];for(let t=s;t<e;t+=30)a.push(t);return a;}
+// 時見出し（21時 / 翌1時）と、枠内の分表示（00 / 30）
+function hourLabel(min){const h=Math.floor(min/60);return h>=24?"翌"+(h-24)+"時":h+"時";}
+function minuteLabel(min){return String(min%60).padStart(2,"0");}
+// スロット配列を「時」ごとにグループ化
+function groupByHour(slots){const g=[];let cur=null;
+  slots.forEach(min=>{const h=Math.floor(min/60);
+    if(!cur||cur.h!==h){cur={h,label:hourLabel(min),mins:[]};g.push(cur);}cur.mins.push(min);});
+  return g;}
 function fmtDate(iso){const[y,m,d]=iso.split("-").map(Number);const dt=new Date(y,m-1,d);
   return String(m).padStart(2,"0")+"/"+String(d).padStart(2,"0")+"（"+WD[dt.getDay()]+"）";}
 function toISO(dt){return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");}
@@ -392,12 +404,17 @@ function renderInput(){
   }).join("");
   const daysHtml=ev.days.map(day=>{
     const slots=buildSlots(day.startMin,day.endMin);
+    const groups=groupByHour(slots);
     return `<div class="dayblock"><div class="daytitle">${fmtDate(day.date)} <span>${optLabel(day.startMin)}〜${optLabel(day.endMin)}</span></div>
-      <div class="slots">${slots.map(min=>{
-        const k=day.date+"|"+min; const v=inp.marks[k]; const mk=v!==undefined?MARKS[v]:null;
-        const st=mk?`background:${mk.bg};border-color:${mk.color};color:${mk.color};font-weight:700`:"";
-        return `<button class="slot" data-k="${k}" style="${st}"><span class="t">${slotLabel(min)}</span><span class="m">${mk?mk.sym:"・"}</span></button>`;
-      }).join("")}</div></div>`;
+      <div class="hourwrap">${groups.map(g=>`
+        <div class="hourgroup">
+          <div class="hourlabel">${g.label}</div>
+          <div class="hourslots">${g.mins.map(min=>{
+            const k=day.date+"|"+min; const v=inp.marks[k]; const mk=v!==undefined?MARKS[v]:null;
+            const st=mk?`background:${mk.bg};border-color:${mk.color};color:${mk.color};font-weight:700`:"";
+            return `<button class="slot" data-k="${k}" style="${st}"><span class="t">${minuteLabel(min)}</span><span class="m">${mk?mk.sym:"・"}</span></button>`;
+          }).join("")}</div>
+        </div>`).join("")}</div></div>`;
   }).join("");
   app.innerHTML=`
     <div class="card">
