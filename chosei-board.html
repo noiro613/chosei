@@ -54,12 +54,13 @@
   .daytitle{font-size:15px;font-weight:700;margin-bottom:10px}
   .daytitle span{color:var(--muted);font-weight:400}
   .slots{display:flex;flex-wrap:wrap;gap:6px;user-select:none;touch-action:none}
-  .hourwrap{display:flex;flex-wrap:wrap;gap:18px;user-select:none;touch-action:none}
-  .hourgroup{display:flex;flex-direction:column}
+  .hourwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 12px;user-select:none;touch-action:none;max-width:540px}
+  @media (max-width:600px){.hourwrap{grid-template-columns:repeat(3,1fr);max-width:none}}
+  .hourgroup{display:flex;flex-direction:column;min-width:0}
   .hourlabel{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px;text-align:center}
   .hourslots{display:flex;gap:0}
-  .slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff;border:1px solid #dce1ea;
-    color:var(--sub);cursor:pointer;padding:6px 4px;min-width:42px}
+  .slot{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff;border:1px solid #dce1ea;
+    color:var(--sub);cursor:pointer;padding:6px 2px;min-width:0}
   .hourslots .slot:first-child{border-radius:8px 0 0 8px}
   .hourslots .slot:last-child{border-radius:0 8px 8px 0;border-left:none}
   .hourslots .slot:only-child{border-radius:8px;border-left:1px solid #dce1ea}
