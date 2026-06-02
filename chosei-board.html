@@ -45,7 +45,8 @@
   .dayrow .date{min-width:110px;font-weight:700}
   .rm{background:none;border:none;color:var(--red);font-size:20px;cursor:pointer}
   /* palette + slots */
-  .palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+  .palettebar{position:sticky;top:0;z-index:20;background:#fff;padding:12px 0 8px;margin-top:8px;border-bottom:1px solid #eef1f6}
+  .palette{display:flex;flex-wrap:wrap;gap:8px;margin:0}
   .pbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #dce1ea;border-radius:10px;
     padding:8px 14px;font-size:13.5px;cursor:pointer;background:#fff;font-weight:600}
   .pbtn .sym{font-size:18px}
@@ -428,8 +429,10 @@ function renderInput(){
         <input id="name" placeholder="あなたの名前" value="${esc(inp.name)}" style="max-width:240px">
         ${names.length?`<select class="sm" id="load"><option value="">既存の回答を編集…</option>${names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("")}</select>`:""}
       </div>
-      <div class="label" style="margin-top:16px">入力する印を選ぶ</div>
-      <div class="palette">${palette}</div>
+      <div class="palettebar">
+        <div class="label" style="margin:0 0 6px">入力する印を選ぶ（スクロールしても上に残ります）</div>
+        <div class="palette">${palette}</div>
+      </div>
       <p class="hint">上で印を選び、時間枠をクリックまたはドラッグ（スライド）で塗ってください。<br>※ 何も塗らなかった枠は、保存時に自動で ×（NG）になります。</p>
       ${daysHtml}
       <label style="margin-top:20px">コメント（任意）</label>
