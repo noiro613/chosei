@@ -46,9 +46,9 @@
   .rm{background:none;border:none;color:var(--red);font-size:20px;cursor:pointer}
   /* palette + slots */
   .palettebar{position:sticky;top:0;z-index:20;background:#fff;padding:12px 0 8px;margin-top:8px;border-bottom:1px solid #eef1f6}
-  .palette{display:flex;flex-wrap:wrap;gap:8px;margin:0}
-  .pbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #dce1ea;border-radius:10px;
-    padding:8px 14px;font-size:13.5px;cursor:pointer;background:#fff;font-weight:600}
+  .palette{display:flex;flex-wrap:nowrap;gap:8px;margin:0;max-width:520px}
+  .pbtn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1.5px solid #dce1ea;border-radius:10px;
+    padding:8px 10px;font-size:13.5px;cursor:pointer;background:#fff;font-weight:600;white-space:nowrap}
   .pbtn .sym{font-size:18px}
   .dayblock{margin-top:16px;padding:14px;background:#fafbfd;border:1px solid #e9edf3;border-radius:12px}
   .daytitle{font-size:15px;font-weight:700;margin-bottom:10px}
@@ -128,9 +128,9 @@ const db = firebase.firestore();
 /* ===== 定数・ユーティリティ ===== */
 const WD = ["日","月","火","水","木","金","土"];
 const MARKS = {
-  3:{sym:"◎",label:"ばっちりOK",color:"#2e9e5b",bg:"#e3f6ea"},
+  3:{sym:"◎",label:"ぜひ！",color:"#2e9e5b",bg:"#e3f6ea"},
   2:{sym:"○",label:"OK",color:"#1f7ae0",bg:"#e3f0fd"},
-  1:{sym:"△",label:"たぶん/微妙",color:"#d68a00",bg:"#fdf3df"},
+  1:{sym:"△",label:"微妙",color:"#d68a00",bg:"#fdf3df"},
   0:{sym:"×",label:"NG",color:"#c0392b",bg:"#fbe7e4"},
 };
 const MARK_ORDER = [3,2,1,0];
