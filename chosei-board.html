@@ -53,12 +53,15 @@
   .daytitle{font-size:15px;font-weight:700;margin-bottom:10px}
   .daytitle span{color:var(--muted);font-weight:400}
   .slots{display:flex;flex-wrap:wrap;gap:6px;user-select:none;touch-action:none}
-  .hourwrap{display:flex;flex-wrap:wrap;gap:14px;user-select:none;touch-action:none}
+  .hourwrap{display:flex;flex-wrap:wrap;gap:18px;user-select:none;touch-action:none}
   .hourgroup{display:flex;flex-direction:column}
   .hourlabel{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px;text-align:center}
-  .hourslots{display:flex;gap:4px}
+  .hourslots{display:flex;gap:0}
   .slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff;border:1px solid #dce1ea;
-    color:var(--sub);border-radius:8px;padding:6px 4px;cursor:pointer;min-width:42px}
+    color:var(--sub);cursor:pointer;padding:6px 4px;min-width:42px}
+  .hourslots .slot:first-child{border-radius:8px 0 0 8px}
+  .hourslots .slot:last-child{border-radius:0 8px 8px 0;border-left:none}
+  .hourslots .slot:only-child{border-radius:8px;border-left:1px solid #dce1ea}
   .slot .t{font-size:10px}
   .slot .m{font-size:16px;line-height:1}
   /* result */
@@ -411,7 +414,7 @@ function renderInput(){
           <div class="hourlabel">${g.label}</div>
           <div class="hourslots">${g.mins.map(min=>{
             const k=day.date+"|"+min; const v=inp.marks[k]; const mk=v!==undefined?MARKS[v]:null;
-            const st=mk?`background:${mk.bg};border-color:${mk.color};color:${mk.color};font-weight:700`:"";
+            const st=mk?`background:${mk.bg};color:${mk.color};font-weight:700`:"";
             return `<button class="slot" data-k="${k}" style="${st}"><span class="t">${minuteLabel(min)}</span><span class="m">${mk?mk.sym:"・"}</span></button>`;
           }).join("")}</div>
         </div>`).join("")}</div></div>`;
@@ -445,7 +448,7 @@ function renderInput(){
   // 塗り（クリック＋ドラッグ）
   const paint=(k)=>{inp.marks[k]=inp.brush;
     const el=app.querySelector(`[data-k="${CSS.escape(k)}"]`); if(el){const mk=MARKS[inp.brush];
-      el.style.background=mk.bg;el.style.borderColor=mk.color;el.style.color=mk.color;el.style.fontWeight=700;
+      el.style.background=mk.bg;el.style.color=mk.color;el.style.fontWeight=700;
       el.querySelector(".m").textContent=mk.sym;}};
   app.querySelectorAll(".slot").forEach(el=>{
     el.addEventListener("mousedown",()=>{inp.drag=true;paint(el.dataset.k);});
