@@ -441,7 +441,6 @@ function renderInput(){
       <div class="row" style="margin-top:18px">
         <button class="btn" id="save">保存する</button>
         ${inp.name.trim()&&state.responses[inp.name.trim()]?`<button class="btn danger" id="del">この回答を削除</button>`:""}
-        <button class="btn ghost" id="tolist">他のイベント一覧へ</button>
       </div>
     </div>`;
   document.getElementById("name").oninput=e=>inp.name=e.target.value;
@@ -463,7 +462,6 @@ function renderInput(){
   });
   window.addEventListener("mouseup",()=>inp.drag=false,{once:false});
   window.addEventListener("touchend",()=>inp.drag=false,{once:false});
-  document.getElementById("tolist").onclick=goList;
   const delBtn=document.getElementById("del"); if(delBtn) delBtn.onclick=async()=>{
     const n=inp.name.trim(); if(!confirm(`「${n}」の回答を削除します。`))return;
     await db.collection("events").doc(ev.id).collection("responses").doc(n).delete();
@@ -496,7 +494,7 @@ function renderResult(){
       const allOk=total>0&&answered===total&&vals.every(v=>v>=2);
       return {min,k,sum,allOk};});
     const maxSum=Math.max(0,...info.map(s=>s.sum));
-    const head=`<th class="name">名前 \\ 時間</th>`+slots.map(min=>`<th class="time">${slotLabel(min)}</th>`).join("");
+    const head=`<th class="name">名前</th>`+slots.map(min=>`<th class="time">${slotLabel(min)}</th>`).join("");
     const rows=names.map(n=>`<tr><td class="name">${esc(n)}</td>`+slots.map(min=>{
       const v=mark(n,day.date+"|"+min);const mk=v!==undefined?MARKS[v]:null;
       const st=mk?`background:${mk.bg};color:${mk.color};font-weight:700`:"";
